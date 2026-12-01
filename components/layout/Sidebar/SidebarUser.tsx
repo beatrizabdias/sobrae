@@ -14,7 +14,10 @@ export default function SidebarUser () {
             <span className="text-[11px] font-bold">bia</span>
             <span className="text-[9px] text-gray-600">Seu espaço financeiro</span>
           </div>
-          <Button type="button">
+          <Button 
+            type="button"   
+            ariaLabel="Mostrar mais informações"
+          >
             <Icon name="more"/>
           </Button>
         </div>

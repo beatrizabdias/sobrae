@@ -2,7 +2,13 @@ import SidebarLink from "./SidebarLink";
 import SidebarLogo from "./SidebarLogo";
 import SidebarUser from "./SidebarUser";
 
-export default function Sidebar() {
+
+type SidebarProps = {
+  isSidebarOpen: boolean;
+  onClose: () => void;
+}
+
+export default function Sidebar({ isSidebarOpen, onClose } : SidebarProps) {
 
   const links = [
     {
@@ -43,10 +49,23 @@ export default function Sidebar() {
   ] as const;
 
   return (
-    <aside className="flex h-screen w-55 flex-col justify-between border-r border-gray-200 pl-6 pt-10 pb-5 hidden md:flex shrink-0">
-      <nav className="flex flex-col gap-6">
+    <aside 
+      id="sidebar-menu" 
+      className={`
+      fixed left-0 top-0 z-50
+      h-screen w-55  
+      flex flex-col justify-between
+      border-r border-gray-200 
+      pl-6 pt-10 pb-5 
+      shrink-0 bg-white
+      transition-transform duration-400 ease-in-out
+      ${isSidebarOpen ? "translate-x-0" : "-translate-x-full"}
+      md:static md:translate-x-0
+      `}
+      >
+      <nav aria-label="Navegação principal" className="flex flex-col gap-6">
         <div className="mb-5">
-          <SidebarLogo />
+          <SidebarLogo onClose={onClose} />
         </div>
 
         <div className="flex flex-col gap-7">
@@ -55,6 +74,7 @@ export default function Sidebar() {
               key={link.href}
               href={link.href}
               icon={link.icon}
+              onClose={onClose}
             >
               {link.label}
             </SidebarLink>
@@ -63,10 +83,11 @@ export default function Sidebar() {
       </nav>
 
       <div className="flex flex-col gap-5">
-        <nav>
+        <nav aria-label="Configurações e conta">
           <SidebarLink
             href={links[links.length - 1].href}
             icon={links[links.length - 1].icon}
+            onClose={onClose}
           >
             {links[links.length - 1].label}
           </SidebarLink>

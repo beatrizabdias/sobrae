@@ -1,6 +1,6 @@
 import {LayoutDashboard, Wallet, ArrowDownLeft, 
         SlidersHorizontal, Settings, Target, 
-        TrendingUp, Menu, Leaf,  Ellipsis, X } from "lucide-react";
+        TrendingUp, Menu, Leaf,  Ellipsis, X , LogOut } from "lucide-react";
 
 type IconProps = {
   name:  "dashboard"
@@ -13,11 +13,12 @@ type IconProps = {
       | "menu"
       | "logo"
       | "more"
-      | "close";
-  cor?: string;
+      | "close"
+      | "logout";
+  color?: string;
 };
 
-export default function Icon({ name, cor }: IconProps) {
+export default function Icon({ name, color }: IconProps) {
   const icons = {
     dashboard: LayoutDashboard,
     wallet: Wallet,
@@ -29,10 +30,11 @@ export default function Icon({ name, cor }: IconProps) {
     menu: Menu,
     logo: Leaf,
     more: Ellipsis,
-    close: X
+    close: X,
+    logout: LogOut
   };
 
   const IconComponent = icons[name];
 
-  return <IconComponent className={`w-4 h-4 ${cor ?? "text-gray-500"}`}/>;
+  return <IconComponent className={`w-4 h-4 ${color ?? "text-gray-500"}`}/>;
 }

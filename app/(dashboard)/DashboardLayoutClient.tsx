@@ -1,11 +1,33 @@
 "use client";
+
+import { ReactNode, useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+
 import Header from "@/components/layout/Header/Header";
 import Sidebar from "@/components/layout/Sidebar/Sidebar";
 import Button from "@/components/ui/Button";
-import { useEffect, useState } from "react";
 
+type DashboardLayoutClientProps = {
+  children: ReactNode;
+};
 
-export default function Dashboard () {
+export default function Dashboard ({
+  children,
+ }: DashboardLayoutClientProps) {
+
+  const pathname = usePathname();
+  
+  const titles: Record<string, string> = {
+    "/dashboard": "Visão Geral",
+    "/transactions": "Lançamentos",
+    "/accounts": "Contas",
+    "/planning": "Planejamento",
+    "/goals": "Objetivos",
+    "/analytics": "Análises",
+    "/settings": "Configurações",
+  };
+
+  const title = titles[pathname] ?? "Sobraê";
 
   const [isSidebarOpen, setIsSidebarOpen] = useState(false); 
 
@@ -54,16 +76,17 @@ export default function Dashboard () {
             <></>
           </Button>
         )}
-      <main className="flex-1">
-        <Header 
-          onToggle={handleToggleSidebar}
-          isSidebarOpen={isSidebarOpen}
-        >
-          Dashboard
-        </Header>
-      </main>
+        <div className="flex min-w-0 flex-1 flex-col">
+          <Header 
+            onToggle={handleToggleSidebar}
+            isSidebarOpen={isSidebarOpen}
+          >
+            {title}
+          </Header>
+        <main className="flex-1">
+          {children}
+        </main>
+        </div>
     </div>
-    
-  
   );
 }

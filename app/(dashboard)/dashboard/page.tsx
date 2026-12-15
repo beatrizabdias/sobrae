@@ -1,7 +1,7 @@
 import BalanceCard from "@/components/dashboard/BalanceCard";
 import DashboardHeader from "@/components/dashboard/DashboardHeader";
 import FinancialChart from "@/components/dashboard/FinancialChart";
-import FinancialSumary from "@/components/dashboard/FinancialSumary";
+import FinancialSummary from "@/components/dashboard/FinancialSummary";
 import PlansInMotion from "@/components/dashboard/PlansInMotion/PlansInMotion";
 import RecentTransactions from "@/components/dashboard/RecentTransactions/RecentTransactions";
 
@@ -11,7 +11,7 @@ export default function DashboardPage() {
       <DashboardHeader/>
       <div className="flex flex-col gap-0">
         <BalanceCard/>
-        <FinancialSumary/>
+        <FinancialSummary/>
       </div>
       <FinancialChart/>
       <div className="flex flex-col gap-7 xl:flex-row xl:gap-5">

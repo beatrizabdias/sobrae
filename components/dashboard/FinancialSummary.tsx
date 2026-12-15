@@ -1,7 +1,7 @@
 import Button from "../ui/Button";
 import Icon from "../ui/Icon";
 
-export default function FinancialSumary() {
+export default function FinancialSummary() {
   return (
     <div className="grid grid-cols-2 border-b border-b-gray-300 lg:grid-cols-4">
       <div className="flex flex-col flex-1 gap-2 border-r border-b border-gray-300 py-6 pl-3 justify-center lg:border-b-0">

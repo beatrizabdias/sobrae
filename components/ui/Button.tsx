@@ -1,4 +1,4 @@
-import type {ReactNode} from "react";
+import type {ReactNode, Ref} from "react";
 
 type ButtonProps = {
   children: ReactNode;
@@ -8,6 +8,7 @@ type ButtonProps = {
   ariaLabel: string;
   ariaExpanded?: boolean;
   ariaControls?: string;
+  ref?: Ref<HTMLButtonElement>;
 };
 
 export default function Button ({ 
@@ -18,9 +19,11 @@ export default function Button ({
   ariaLabel,
   ariaExpanded,
   ariaControls,
+  ref,
 } : ButtonProps) {
   return (
     <button 
+      ref={ref}
       type={type} 
       onClick={onClick} 
       className={className} 

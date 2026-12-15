@@ -13,9 +13,9 @@ export default function SidebarLogo({ onClose }: SidebarLogoProps) {
         <div className="flex h-8 w-8 items-center justify-center rounded-full border border-green-200 p-1">
           <Icon name="logo" />
         </div>
-        <h1 className="text-2xl font-bold font-serif">
+        <span className="text-2xl font-bold font-serif">
           sobra<span className="text-green-800">ê</span>
-        </h1>
+        </span>
       </div>
       <div className="md:hidden">
         <Button 

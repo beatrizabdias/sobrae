@@ -1,22 +1,52 @@
 "use client";
 
-import { ReactNode, useEffect, useState } from "react";
+import type { ReactNode } from "react";
+
+import {
+  useEffect,
+  useState,
+  useRef,
+  useSyncExternalStore,
+} from "react";
 import { usePathname } from "next/navigation";
 
 import Header from "@/components/layout/Header/Header";
 import Sidebar from "@/components/layout/Sidebar/Sidebar";
 import Button from "@/components/ui/Button";
 
+const DESKTOP_QUERY = "(min-width: 768px)";
+
+function subscribeToDesktop(callback: () => void) {
+  const mediaQuery = window.matchMedia(DESKTOP_QUERY);
+
+  mediaQuery.addEventListener("change", callback);
+
+  return () => {
+    mediaQuery.removeEventListener("change", callback);
+  };
+}
+
+function getDesktopSnapshot() {
+  return window.matchMedia(DESKTOP_QUERY).matches;
+}
+
+function getServerDesktopSnapshot() {
+  return false;
+}
+
 type DashboardLayoutClientProps = {
   children: ReactNode;
 };
 
-export default function Dashboard ({
+export default function DashboardLayoutClient ({
   children,
- }: DashboardLayoutClientProps) {
+}: DashboardLayoutClientProps) {
 
   const pathname = usePathname();
-  
+  const menuToggleRef = useRef<HTMLButtonElement>(null);
+  const sidebarRef = useRef<HTMLElement>(null);
+  const shouldRestoreFocus = useRef(false);
+
   const titles: Record<string, string> = {
     "/dashboard": "Visão Geral",
     "/transactions": "Lançamentos",
@@ -29,26 +59,42 @@ export default function Dashboard ({
 
   const title = titles[pathname] ?? "Sobraê";
 
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false); 
+  const isDesktop = useSyncExternalStore(
+    subscribeToDesktop,
+    getDesktopSnapshot,
+    getServerDesktopSnapshot,
+  );
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   function handleToggleSidebar(){
     setIsSidebarOpen((prev) => !prev);
   }
 
-  function handleCloseSidebar(){
+  function handleCloseSidebar() {
+    shouldRestoreFocus.current = true;
     setIsSidebarOpen(false);
   }
 
   useEffect(() => {
+    if (!isSidebarOpen && shouldRestoreFocus.current) {
+      if (!isDesktop) {
+        menuToggleRef.current?.focus();
+      }
+
+      shouldRestoreFocus.current = false;
+    }
+  }, [isSidebarOpen, isDesktop]);
+
+  useEffect(() => {
+    if (!isSidebarOpen) return;
+
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
         handleCloseSidebar();
       }
     }
 
-    if (isSidebarOpen) {
-      window.addEventListener("keydown", handleKeyDown);
-    }
+    window.addEventListener("keydown", handleKeyDown);
 
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
@@ -56,17 +102,26 @@ export default function Dashboard ({
   }, [isSidebarOpen]);
 
   useEffect(() => {
-    document.body.style.overflow = isSidebarOpen ? "hidden" : "";
+    const previousOverflow = document.body.style.overflow;
 
+    if (isSidebarOpen && !isDesktop) {
+      document.body.style.overflow = "hidden";
+    }
     return () => {
-      document.body.style.overflow = "";
+      document.body.style.overflow = previousOverflow;
     };
-  }, [isSidebarOpen]);
+  }, [isSidebarOpen, isDesktop]);
 
   return (
     <div className="flex">
-        <Sidebar isSidebarOpen={isSidebarOpen} onClose={handleCloseSidebar} />
-        {isSidebarOpen && (
+        <Sidebar
+          isSidebarOpen={isSidebarOpen}
+          onClose={handleCloseSidebar}
+          isDesktop={isDesktop}
+          sidebarRef={sidebarRef}
+          />
+
+          {isSidebarOpen && (
           <Button
             type="button"
             onClick={handleCloseSidebar}
@@ -76,10 +131,13 @@ export default function Dashboard ({
             <></>
           </Button>
         )}
-        <div className="flex min-w-0 flex-1 flex-col">
-          <Header 
+        <div
+          inert={!isDesktop && isSidebarOpen}
+          className="flex min-w-0 flex-1 flex-col">
+          <Header
             onToggle={handleToggleSidebar}
             isSidebarOpen={isSidebarOpen}
+            menuToggleRef={menuToggleRef}
           >
             {title}
           </Header>

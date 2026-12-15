@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ReactNode, Ref} from "react";
 import Icon from "../../ui/Icon";
 import Button from "../../ui/Button";
 
@@ -6,15 +6,17 @@ type HeaderProps = {
   children: ReactNode;
   onToggle: () => void;
   isSidebarOpen: boolean;
+  menuToggleRef: Ref<HTMLButtonElement>;
 };
 
-export default function Header ({ 
-  children, 
+export default function Header({
+  children,
   onToggle,
   isSidebarOpen,
-} : HeaderProps) {
+  menuToggleRef,
+}: HeaderProps) {
   return (
-    <header >
+    <header>
       <div 
         className="h-15 
         flex 
@@ -26,26 +28,27 @@ export default function Header ({
       >
 
         <div className="flex gap-4 items-center">
-          <Button 
+          <Button
+          ref={menuToggleRef}
           type="button" 
           onClick={onToggle} 
           className="md:hidden" 
-          ariaLabel="Abrir Menu Lateral"
+          ariaLabel={isSidebarOpen ? "Fechar menu lateral" : "Abrir menu lateral"}
           ariaExpanded={isSidebarOpen}
           ariaControls="sidebar-menu"
           >
             <Icon name="menu" color="text-green-700"/>
           </Button>
           <div className="flex gap-2">
-            <h1 className="text-[9px] text-gray-400">Sobraê</h1>
-            <span className="text-[9px]">/</span>
-            <p className="text-[9px]">{children}</p>
+            <span className="text-xs text-gray-600">Sobraê</span>
+            <span className="text-xs" aria-hidden="true">/</span>
+            <p className="text-xs text-gray-900">{children}</p>
           </div>
         </div>
 
         <div className="flex gap-3 items-center">
           <div className="w-8 h-8 flex justify-center items-center rounded-full border border-gray-300 bg-green-50">
-            <span className="text-[9px] text-green-900">B</span>
+            <span className="text-xs text-green-900">B</span>
           </div>
           <Button 
             type="button" 

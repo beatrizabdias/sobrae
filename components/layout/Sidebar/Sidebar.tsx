@@ -99,6 +99,9 @@ export default function Sidebar({
       ref={sidebarRef}
       tabIndex={-1}
       inert={!isDesktop && !isSidebarOpen}
+      role={!isDesktop && isSidebarOpen ? "dialog" : undefined}
+      aria-modal={!isDesktop && isSidebarOpen ? true : undefined}
+      aria-label={!isDesktop && isSidebarOpen ? "Menu de navegação" : undefined}
       onKeyDown={handleKeyDown}
       id="sidebar-menu"
       className={`

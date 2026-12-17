@@ -24,36 +24,43 @@ export default function Sidebar({
       label: "Visão geral",
       href: "/dashboard",
       icon: "dashboard",
+      disabled: false,
     },
     {
       label: "Lançamentos",
       href: "/transactions",
       icon: "transactions",
+      disabled: true,
     },
     {
       label: "Contas",
       href: "/accounts",
       icon: "wallet",
+      disabled: true,
     },
     {
       label: "Planejamento",
       href: "/planning",
       icon: "planning",
+      disabled: true,
     },
     {
       label: "Objetivos",
       href: "/goals",
       icon: "goals",
+      disabled: true,
     },
     {
       label: "Análises",
       href: "/analytics",
       icon: "analytics",
+      disabled: true,
     },
     {
       label: "Configurações",
       href: "/settings",
       icon: "settings",
+      disabled: true,
     },
   ] as const;
 
@@ -128,6 +135,7 @@ export default function Sidebar({
               href={link.href}
               icon={link.icon}
               onClose={onClose}
+              disabled={link.disabled}
               ref={link.href === "/dashboard" ? firstLinkRef : undefined}
             >
               {link.label}
@@ -142,6 +150,7 @@ export default function Sidebar({
             href={links[links.length - 1].href}
             icon={links[links.length - 1].icon}
             onClose={onClose}
+            disabled={links[links.length - 1].disabled}
           >
             {links[links.length - 1].label}
           </SidebarLink>

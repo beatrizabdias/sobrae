@@ -1,5 +1,4 @@
 
-import Link from "next/link";
 import type { ComponentProps } from "react";
 import Icon from "@/components/ui/Icon";
 import TransactionItem from "./TransactionItem";
@@ -64,12 +63,12 @@ export default function RecentTransactions() {
       <header className="mb-5 flex items-center justify-between">
         <h2 className="font-semibold">O que aconteceu</h2>
 
-        <Link
-          href="/transactions"
-          className="text-sm text-green-700"
+        <span
+          aria-disabled="true"
+          className="cursor-not-allowed text-sm text-gray-400"
         >
           Ver todas →
-        </Link>
+        </span>
       </header>
 
       <ul>

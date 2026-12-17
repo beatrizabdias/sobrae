@@ -1,4 +1,3 @@
-import Link from "next/link";
 import PlanProgressiveItem from "./PlanProgressItem";
 
 type Plan = {
@@ -38,12 +37,12 @@ export default function PlansInMotion() {
       <div className="flex justify-between">
         <h2 className="font-semibold">Planos em Movimento</h2>
 
-        <Link
-          href="/planning"
-          className="text-sm text-green-700"
+        <span
+          aria-disabled="true"
+          className="cursor-not-allowed text-sm text-gray-400"
         >
           Ver planos →
-        </Link>
+        </span>
       </div>
 
       {plans.map((plan) => (

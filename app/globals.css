@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: var(--font-manrope);
+  --font-serif: var(--font-dm-serif);
+}
+
 body {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-manrope);
+  font-weight: 500;
 }

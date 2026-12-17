@@ -1,4 +1,18 @@
+import { transactions } from "../transactions/transactions.mock";
+
 export default function BalanceCard() {
+  const income = transactions
+    .filter((transaction) => transaction.type === "income")
+    .reduce((total, transaction) => total + transaction.amount, 0);
+  const expenses = transactions
+    .filter((transaction) => transaction.type === "expense")
+    .reduce((total, transaction) => total + transaction.amount, 0);
+  const balance = income - expenses;
+  const currency = new Intl.NumberFormat("pt-BR", {
+    style: "currency",
+    currency: "BRL",
+  });
+
   return (
     <div className="
         w-full min-h-50
@@ -19,7 +33,8 @@ export default function BalanceCard() {
       w-full md:max-w-95"
       >
       Você tem
-      <span className="text-green-800 font-bold"> R$ 4.250,00 </span>sobrando.
+      <span className="text-green-800 font-bold"> {currency.format(balance)} </span>
+      sobrando.
       </h2>
       <p className="
       text-[10px]"

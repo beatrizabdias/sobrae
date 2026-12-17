@@ -9,6 +9,7 @@ type TransactionItemProps = {
   amount: number;
   type: "income" | "expense";
   icon: ComponentProps<typeof Icon>["name"];
+  dateTime?: string;
   showActions?: boolean;
 };
 
@@ -20,6 +21,7 @@ export default function TransactionItem({
   amount,
   type,
   icon,
+  dateTime,
   showActions = true,
 }: TransactionItemProps) {
 
@@ -66,7 +68,10 @@ export default function TransactionItem({
       <div className="
         flex flex-col items-end gap-1
           md:contents">
-        <time className="text-xs text-gray-400 whitespace-nowrap md:text-left">
+        <time
+          dateTime={dateTime}
+          className="text-xs text-gray-400 whitespace-nowrap md:text-left"
+        >
           <span className="sr-only">Data: </span>
           {date}
         </time>

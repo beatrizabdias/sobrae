@@ -5,7 +5,7 @@ import TransactionsList from "@/components/transactions/TransactionsList/Transac
 
 export default function TransactionsPage() {
   return (
-    <main className="px-6 mb-5">
+    <div className="px-6 mb-5">
       <div
         className="relative w-full after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:bg-gray-200"
       >
@@ -22,6 +22,6 @@ export default function TransactionsPage() {
         <TransactionsFilters />
       </div>
       <TransactionsList />
-    </main>
+    </div>
   );
 }

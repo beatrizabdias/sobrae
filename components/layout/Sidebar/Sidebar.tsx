@@ -30,7 +30,7 @@ export default function Sidebar({
       label: "Lançamentos",
       href: "/transactions",
       icon: "transactions",
-      disabled: true,
+      disabled: false,
     },
     {
       label: "Contas",

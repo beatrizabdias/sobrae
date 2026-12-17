@@ -1,7 +1,7 @@
 
 import type { ComponentProps } from "react";
 import Icon from "@/components/ui/Icon";
-import TransactionItem from "./TransactionItem";
+import TransactionItem from "@/components/transactions/TransactionItem";
 
 type Transaction = {
   id: number;
@@ -82,6 +82,7 @@ export default function RecentTransactions() {
               amount={transaction.amount}
               type={transaction.type}
               icon={transaction.icon}
+              showActions={false}
             />
           </li>
         ))}

@@ -8,6 +8,7 @@ type ButtonProps = {
   ariaLabel: string;
   ariaExpanded?: boolean;
   ariaControls?: string;
+  disabled?: boolean;
   ref?: Ref<HTMLButtonElement>;
 };
 
@@ -19,6 +20,7 @@ export default function Button ({
   ariaLabel,
   ariaExpanded,
   ariaControls,
+  disabled,
   ref,
 } : ButtonProps) {
   return (
@@ -30,6 +32,7 @@ export default function Button ({
       aria-label={ariaLabel}
       aria-expanded={ariaExpanded}
       aria-controls={ariaControls}
+      disabled={disabled}
     >
       {children}
     </button>

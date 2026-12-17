@@ -1,6 +1,6 @@
 import {LayoutDashboard, Wallet, ArrowDownLeft, ArrowUpRight,
-        SlidersHorizontal, Settings, Target, Plus,
-        TrendingUp, Menu, Leaf,  Ellipsis, X , LogOut } from "lucide-react";
+        SlidersHorizontal, Settings, Target, Plus, Trash2, Pencil,
+        TrendingUp, Menu, Leaf,  Ellipsis, X , LogOut , Search} from "lucide-react";
 
 type IconProps = {
   name:  "dashboard"
@@ -17,7 +17,10 @@ type IconProps = {
       | "logout"
       | "income"
       | "expense"
-      | "add";
+      | "add"
+      | "search"
+      | "pencil"
+      | "trash";
   color?: string;
 };
 
@@ -38,6 +41,9 @@ export default function Icon({ name, color }: IconProps) {
     income: ArrowDownLeft,
     expense: ArrowUpRight,
     add: Plus,
+    search: Search,
+    pencil: Pencil,
+    trash: Trash2,
   };
 
   const IconComponent = icons[name];
